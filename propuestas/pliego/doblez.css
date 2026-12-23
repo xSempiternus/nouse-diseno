@@ -1,0 +1,37 @@
+/* La hoja que se dobla al bajar. Sin JavaScript o con movimiento reducido queda la portada quieta de siempre. */
+.dob .inicio{display:block;align-content:normal;min-height:0;padding:0;position:relative}
+.dob .tablado{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;padding:calc(var(--barra) + 28px) var(--lado) 32px;display:grid;grid-template:"t l" 1fr "b l" auto/minmax(0,5fr) minmax(0,7fr);gap:36px 5vw;align-content:center}
+html:not(.dob) .tablado{display:contents}
+html:not(.dob) .dichos,html:not(.dob) .nombres,html:not(.dob) .ya,html:not(.dob) .gesto{display:none}
+.dob .libro-abierto{visibility:hidden}
+.dob .in-t,.dob .in-b,.dob .gesto{position:relative;z-index:6}
+.escena{z-index:3;pointer-events:none;perspective:2400px}
+.escena a{pointer-events:auto}
+.escena [inert] a,.escena a[inert]{pointer-events:none}
+.tomo{position:absolute;left:0;top:0;transform-style:preserve-3d}
+.hojita{position:absolute;top:0;left:50%;width:50%;height:100%;transform-style:preserve-3d;transform-origin:0 50%}
+.hojita .lado{box-shadow:0 0 0 1px color-mix(in srgb,var(--filo) 24%,transparent)}
+.hojita .frente::before,.hojita .dorso::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.2),transparent 9%)}
+.hojita .dorso::before{background:linear-gradient(270deg,rgba(0,0,0,.2),transparent 9%)}
+.dichos{position:absolute;z-index:5;left:var(--lado);top:0;bottom:0;width:25vw;pointer-events:none}
+.dichos p{position:absolute;left:0;right:0;top:50%;font:400 clamp(34px,4vw,72px)/.96 Mazius,serif;letter-spacing:-.01em;opacity:0;text-wrap:balance}
+.dichos p:nth-child(even){font-style:italic}
+.nombres{position:absolute;z-index:5;left:0;top:0;display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+.nombres a{text-decoration:none;display:block;padding:6px 0 10px}
+.nombres a.solo{grid-column:1/-1}
+.nombres a.der{grid-column:2}
+.nombres b{display:block;font:700 clamp(23px,2.1vw,34px)/1.05 Mazius,serif;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em}
+.nombres a:hover b{text-decoration-thickness:3px}
+.nombres span{display:block;font-size:clamp(16px,1.2vw,18px);line-height:1.32;margin-top:5px;max-width:36ch}
+.ya{position:absolute;z-index:7;right:var(--lado);bottom:20px;font:650 17px/1.2 Archivo,sans-serif;font-stretch:80%;min-height:46px;display:flex;align-items:center;background:var(--mesa);padding:0 14px;border:2px solid currentColor;text-decoration:none}
+.ya:hover{background:var(--mesa-tinta);color:var(--mesa)}
+.avance{position:absolute;z-index:7;left:0;bottom:0;height:4px;width:100%;background:var(--verde);transform-origin:0 0;transform:scaleX(0)}
+@media(max-width:1000px){.dob .tablado{grid-template:"t" auto "b" auto "l" auto/minmax(0,1fr);gap:26px;align-content:start}}
+@media(max-width:1000px) and (orientation:portrait),(max-width:640px){
+ .dichos{left:var(--lado);right:var(--lado);width:auto;top:calc(var(--barra) + 16px);bottom:auto}
+ .dichos p{top:0;font-size:clamp(32px,9.6vw,50px)}
+ .nombres{gap:0 14px}
+ .ya{left:var(--lado);right:var(--lado);bottom:16px;justify-content:center}
+}
+@media(max-width:640px){.dob .tablado{padding:calc(var(--barra) + 16px) var(--lado) 22px;gap:18px}}
+@media(max-height:540px) and (orientation:landscape){.ya{right:auto;left:var(--lado);bottom:14px}.dichos{bottom:60px}.dichos p{font-size:30px}.dob .tablado{grid-template:"t l" 1fr "b l" auto/minmax(0,1fr) minmax(0,1fr);gap:14px 28px}.dob .in-t h1{font-size:34px}.dob .in-t p,.dob .gesto{display:none}.dob .in-b{display:flex;padding-bottom:4vh}.dob .in-b .boton{min-height:44px;padding:8px 12px;font-size:16px}.dob .in-l{padding-right:12px}}

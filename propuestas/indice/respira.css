@@ -1,0 +1,8 @@
+/* Los nombres se ensanchan al llegar al frente y se angostan al irse; las fotos se abren con ellos. Lo mueve respira.js */
+.resp .fila .nom{contain:layout style;transform-origin:0 50%}
+.resp .fila .nom.pie{overflow:clip;overflow-clip-margin:0}
+.resp .fila .nom.pie .l{display:block;will-change:transform}
+.tapa{display:none}
+.resp .fila .tira{position:relative}
+.resp .tapa{display:block;position:absolute;inset:-1px 0;background:var(--papel);transform:scaleX(0);transform-origin:100% 50%;will-change:transform;pointer-events:none}
+.resp .tapa.alta{transform-origin:50% 100%}

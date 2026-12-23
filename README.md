@@ -4,6 +4,10 @@ Sitio portafolio de **Nous Diseño**, estudio de diseño y comunicación digital
 
 ![Vista previa del sitio](docs/preview.png)
 
+## Qué hay en línea
+- `index.html`: portada con las tres propuestas de rediseño (`propuestas/pliego`, `propuestas/indice`, `propuestas/mesa`).
+- `version-anterior.html`: el sitio original, que se describe en el resto de este documento.
+
 ## Qué incluye
 - Portada con fondo generativo de puntos (halftone en canvas).
 - Escena de scroll con la ampolleta, fija y minimalista.
@@ -26,7 +30,7 @@ Todo el contenido vive en `content/`, separado del diseño.
 |---|---|
 | Proyectos (título, categoría, cliente, texto, imágenes, orden) | `content/proyectos/<id>.json` |
 | Contacto y formulario | `content/sitio.json` |
-| Textos de portada y Nosotros | `index.html`, bajo el comentario `EDITAR` |
+| Textos de portada y Nosotros | `version-anterior.html`, bajo el comentario `EDITAR` |
 
 ```bash
 npm install          # una sola vez (instala sharp)
@@ -40,7 +44,9 @@ Sin configuración, abre el correo del visitante con la cotización escrita. Par
 
 ## Estructura
 ```
-index.html            portada y secciones
+index.html            portada de las tres propuestas
+version-anterior.html sitio original: portada y secciones
+propuestas/           las tres propuestas, sus letras y capturas
 css/                  estilos (styles.css, project.css)
 js/                   main, halftone, zoom, works, nav, quote, config.js y data.js (generados)
 content/              fuente del contenido (JSON)
@@ -57,7 +63,7 @@ Es un sitio estático: sirve cualquier hosting gratuito (Cloudflare Pages, Netli
 - **Easter egg del monito:** el personaje con boina y pincel que corre y escribe "Nous Diseño", escondido como sorpresa (no como intro ni fondo).
 - Panel `/admin` (Decap CMS) para que Nous edite proyectos sin tocar archivos.
 - Mover los textos de portada y Nosotros a `content/`.
-- Dominio `ndsno.cl` (publicación provisoria en GitHub Pages). Al lanzar: configurar el correo, devolver `email` en `content/sitio.json` y quitar `noindex` de `index.html` y `tools/lib/page.mjs`.
+- Dominio `ndsno.cl` (publicación provisoria en GitHub Pages). Al lanzar: configurar el correo, devolver `email` en `content/sitio.json` y quitar `noindex` de los `index.html` y `tools/lib/page.mjs`.
 - Instagram en el contacto y confirmación de permisos de cada cliente.
 
 ## Créditos

@@ -1,0 +1,296 @@
+/* Trabajo abierto. El color de la página sale de la obra. */
+:root.con-relato[data-tema=claro]{--papel:var(--fondo-c);--tinta:var(--tinta-c);--vivo:var(--acento-c)}
+:root.con-relato[data-tema=oscuro]{--papel:var(--fondo-o);--tinta:var(--tinta-o);--vivo:var(--acento-o)}
+
+#relato{min-width:0;--hueco:1.5vw}
+.rel{padding:1.1rem var(--sangria) 6rem 0}
+.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3.4vw var(--hueco);align-items:start}
+.g+.g{margin-top:3.4vw}
+figure{grid-column:var(--col);min-width:0}
+figure img{width:100%}
+figcaption{font-size:.9rem;line-height:1.4;padding-top:.5rem;max-width:34em}
+.txt{grid-column:var(--col);max-width:36em}
+.txt p+p,.rel .hueco{margin-top:.8rem}
+.ficha{font-style:normal;opacity:.92}
+.rec{position:relative;overflow:hidden}
+.rec img{position:absolute;max-width:none;height:auto}
+.sangre{margin-right:calc(var(--sangria)*-1);margin-top:-1.1rem;margin-bottom:2vw}
+.tit{font-weight:400;font-size:7.6vw;line-height:.92;letter-spacing:-.015em;color:var(--vivo);width:fit-content;max-width:100%}
+.tit.pie{font-size:15vw;line-height:.8;letter-spacing:0;font-weight:400}
+.rel button:not([data-fam]){text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.rel button:disabled{opacity:.45;cursor:default}
+
+/* Acción Cerezo */
+.cz-cab{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 var(--hueco);align-items:start}
+.r-libro-accion-cerezo .tit{grid-column:1/7;font-size:4.5vw;font-variant-caps:normal}
+.cz-colofon{grid-column:7/13;font-size:.95rem;display:grid;grid-template-columns:1fr 1fr;gap:var(--hueco)}
+.libro{margin:1.6rem 0 5rem;--alto:min(66vh,42vw);--pag:calc(var(--alto)*.7216)}
+.mesa{display:flex;justify-content:center;perspective:2200px}
+.tomo{position:relative;width:calc(var(--pag)*2);height:var(--alto);cursor:pointer;transition:transform .6s cubic-bezier(.3,0,.2,1)}
+.tomo[data-e=ini]{transform:translateX(-25%)}
+.tomo[data-e=fin]{transform:translateX(25%)}
+.hoja{position:absolute;left:50%;top:0;width:50%;height:100%;transform-style:preserve-3d;transform-origin:0 50%;transition:transform .7s cubic-bezier(.4,0,.2,1)}
+.hoja.vuelta{transform:rotateY(-180deg)}
+.cara{position:absolute;inset:0;overflow:hidden;background:#fff;backface-visibility:hidden}
+.cara.rev{transform:rotateY(180deg)}
+.cara.lisa{background:#fbfbfa;box-shadow:inset 0 0 0 1px #0002}
+.pliego{position:absolute;inset:0;background-repeat:no-repeat;background-size:200% 100%;transition:transform .5s cubic-bezier(.4,0,.2,1)}
+.cara.izq .pliego{background-position:0 0}
+.cara.der .pliego{background-position:100% 0}
+.cara.tapa .pliego{background-size:auto 102.8%;background-position:50% 50%}
+/* la cubierta se ancla al centro: su lomo coincide con el del tomo */
+.cara.tapa.der .pliego{left:-100%}
+.cara.tapa.izq .pliego{right:-100%}
+.cara.tapa .pliego{width:200%}
+.cortado .pliego{transform:scale(1.072)}
+.cortado .tapa.der .pliego{transform-origin:53.5% 50%}
+.cortado .tapa.izq .pliego{transform-origin:46.5% 50%}
+.cz-mando{display:flex;gap:1.6rem;align-items:baseline;justify-content:center;margin-top:1.1rem;flex-wrap:wrap}
+.cz-mando button{padding:.4rem 0}
+.cz-pie{min-width:19em;text-align:center}
+.cz-tira{display:none}
+
+/* Valdés y Jerez */
+.vj-frase{font:400 clamp(1.35rem,2vw,2rem)/1.32 Sprat;font-variation-settings:"wdth" 112,"wght" 50}
+.vj-frase button{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;line-height:1.1;text-align:left}
+.vj-frase button:hover,.vj-frase button[aria-pressed=true]{color:var(--vivo);text-decoration-thickness:3px}
+.vj-hoja{--e:1.24;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2.1vw 2.3vw;margin:3.6vw 0 5vw}
+.signo{width:calc(var(--sw)*1px*var(--e));height:calc(var(--sh)*1px*var(--e));background:url(../../assets/valdes-y-jerez/valdes-y-jerez-01-1200.webp) no-repeat;background-size:calc(1200px*var(--e)) auto;transition:opacity .2s}
+.filtra .signo:not(.si){opacity:.1}
+[data-tema=oscuro] .signo{filter:invert(1) hue-rotate(180deg)}
+.vj-elegido{display:grid;grid-template-columns:7fr 4fr;gap:5vw;align-items:end;margin-bottom:6vw}
+.vj-elegido figure{grid-column:auto}
+[data-tema=oscuro] .vj-elegido img{filter:invert(1)}
+[data-tema=claro] .r-valdes-y-jerez .g img{outline:1px solid #0002}
+
+/* Gigantón */
+.gi-banda{position:sticky;top:var(--cab);z-index:2;background:#16100f;margin-right:calc(var(--sangria)*-1);height:27vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.gi-banda .tit{font-size:8.7vw;line-height:1;letter-spacing:0;--g:110;color:inherit;max-width:none;white-space:nowrap}
+.gi-banda i{font-style:normal;color:#b5337a;transition:color .15s}
+.gi-banda[data-e="1"] i{color:#33292a}
+.gi-banda[data-e="1"] i:first-child{color:#e9e6e3}
+.gi-banda[data-e="2"] i{color:#d6d3d0}
+.gi-banda[data-e="2"] i:nth-child(-n+3){color:#5d5554}
+.gi-banda[data-e="3"] i{color:#8d8987}
+.gi-banda[data-e="3"] i:nth-child(-n+2){color:#fff}
+.gi-banda[data-e="4"] i{color:#fff}
+.gi-banda[data-e="4"] i:nth-child(-n+4){color:#f23cc0}
+.gi-paso{margin-right:calc(var(--sangria)*-1);margin-bottom:9vh;display:grid;grid-template-columns:minmax(0,1fr) 15rem;gap:1.4rem;align-items:end}
+.gi-paso figure{grid-column:auto}
+.gi-paso[data-e="1"] .rec,.gi-paso[data-e="2"] .rec{max-height:100vh}
+.gi-paso[data-e="1"]{padding-right:26%}
+.gi-paso[data-e="2"]{padding-left:26%}
+.gi-paso p{padding-right:1rem}
+
+/* Quiltro */
+.qu-escena{height:380vh}
+.qu-fijo{position:sticky;top:var(--cab);height:calc(100vh - var(--cab));display:grid;grid-template-columns:minmax(0,1fr) 17rem;gap:1.8rem;align-items:center}
+.qu-marco{position:relative;overflow:hidden;aspect-ratio:1000/773;width:min(100%,calc((94vh - var(--cab))*1.2937));background:#222}
+.qu-marco img{position:absolute;inset:0;width:100%;height:100%;visibility:hidden;transform-origin:0 0}
+.qu-marco[data-e="0"] .q0,.qu-marco[data-e="1"] .q1,.qu-marco[data-e="2"] .q1,.qu-marco[data-e="3"] .q2{visibility:visible}
+.qu-marco .q1{transition:transform .5s cubic-bezier(.4,0,.2,1)}
+.qu-marco[data-e="2"] .q1,.qu-marco[data-e="3"] .q1{transform:translate(-14.7%,-22.8%) scale(1.293)}
+.qu-lado{align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;padding:3vh 0}
+.qu-lado .tit{font-size:4.5vw;background:#0b0808;color:#fff;padding:.12em .2em .16em;margin-left:-3.2rem;position:relative}
+.qu-lado li{padding:.7rem 0;border-top:1px solid currentColor;visibility:hidden}
+.qu-lado li.va{visibility:visible}
+.qu-otro{display:grid;grid-template-columns:auto minmax(0,5fr) minmax(0,4fr);gap:2.4vw;margin-top:9vw;align-items:end}
+.qu-otro h2{font:400 11.4vw/.82 Murmure;writing-mode:vertical-rl;transform:rotate(180deg);color:var(--vivo);max-height:52vw}
+.qu-otro figure{grid-column:auto}
+.qu-otro div figure{margin-top:2rem}
+
+/* SML */
+.sm-pila{display:flex;gap:4px;--al:min(74vh,46vw);margin:2.4vw 0 5vw}
+.sm-pila li{flex:1 1 0;min-width:0;transition:flex-basis .45s cubic-bezier(.3,0,.1,1),flex-grow .45s cubic-bezier(.3,0,.1,1)}
+.sm-pila li:has([aria-expanded=true]){flex:0 0 calc(var(--al)*.78)}
+.sm-pila button{display:block;width:100%;text-decoration:none!important;text-align:left}
+.sm-tapa{display:block;height:var(--al);overflow:hidden;position:relative}
+.sm-tapa .rec{position:absolute;height:100%;left:50%;top:0;transform:translateX(-50%)}
+.sm-n{display:block;font:400 6.4vw/.95 Murmure;color:var(--vivo)}
+
+/* Yungay */
+.yu-eje{text-align:center;display:flex;flex-direction:column;align-items:center;gap:1.4rem}
+.yu-eje>p:not(.yu-pie){max-width:30em}
+.yu-cala{position:relative;width:min(100%,112vh)}
+.yu-marca{position:absolute;inset:0;background:#fff;clip-path:inset(0 calc(100% - var(--v)) 0 0)}
+.yu-marca .rec{position:absolute;left:27.2%;top:29.3%;width:43.3%}
+.yu-cala::after{content:"";position:absolute;top:0;bottom:0;left:var(--v);width:2px;background:#8c1a20;pointer-events:none}
+.yu-cala input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.yu-cala:has(input:focus-visible){outline:3px solid currentColor;outline-offset:4px}
+.yu-pie{display:flex;justify-content:space-between;width:min(100%,112vh);margin-top:-.8rem;font-size:.9rem}
+.yu-par{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));margin:5vw 0;align-items:stretch}
+.yu-par figure{background:#fff;display:flex;align-items:center}
+.yu-par figure>div{flex:1}
+.yu-par p{grid-column:4/10;text-align:center;padding-top:1rem}
+
+/* Anuarios */
+.an-ano{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr) minmax(0,4fr);gap:var(--hueco);align-items:center;margin-top:3vw}
+.an-ano figure{grid-column:auto}
+.an-ano h2{font:400 15vw/.8 Murmure;color:var(--vivo)}
+[data-tema=claro] .an-tapa img{mix-blend-mode:multiply}
+.an-int{display:grid;gap:.8rem}
+.ec-banda{margin-right:calc(var(--sangria)*-1);margin-bottom:2.4vw;display:grid;gap:3px}
+.r-libro-eclipse .g+.ec-banda{margin-top:3vw}
+.cu-neon{margin:-1.1rem calc(var(--sangria)*-1) 2vw 0;background:#000;display:flex;justify-content:center}
+.cu-neon figure{width:min(100%,105vh)}
+.fa-cancha{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;margin-top:1.6vw}
+.fa-cancha .txt{padding:.4rem 1rem}
+.ga-dos{columns:2;column-gap:var(--hueco);margin:2.4vw 0 3.4vw;font-size:1.25rem;line-height:1.45}
+.ga-dos p{break-inside:avoid}
+.ga-dos p+p{color:var(--vivo)}
+.he-cab{display:grid;grid-template-columns:minmax(0,1fr) 16rem;gap:2vw;align-items:end}
+.he-cab figure{grid-column:auto}
+.he-cab .tit{grid-column:1/-1}
+.he-cab+.g{margin-top:3.4vw}
+.ew-esc{margin-top:3vw;display:grid;gap:0}
+.ew-esc figure{grid-column:auto;width:46%;margin-top:-17%}
+.ew-esc figure:first-child{margin-top:0}
+.ew-esc figure:nth-child(even){margin-left:54%}
+.te-tira{display:flex;overflow-x:auto;margin:-1.1rem calc(var(--sangria)*-1) 3vw 0;scroll-snap-type:x proximity}
+.te-tira figure{flex:0 0 58%;scroll-snap-align:start}
+.fo-sabores{display:grid;grid-template-columns:repeat(4,1fr);margin:-1.1rem calc(var(--sangria)*-1) 2.4vw 0}
+.fo-sabores figure{grid-column:auto;height:52vh;display:flex;align-items:center}
+.fo-sabores figure>div{flex:1}
+.de-pie>div>figure{margin-bottom:3vw}
+.me-tomo{margin:4vw calc(var(--sangria)*-1) 0 0;border-left:1.6vw solid var(--b)}
+.me-tapa{position:relative}
+.me-tapa h2{background:var(--b);color:#fff;font:400 1.5rem/1.2 Sprat;font-variation-settings:"wdth" 130,"wght" 80;padding:.5rem 1rem}
+.me-tomo .g{padding:2vw var(--sangria) 0 2vw}
+.no-carta{display:grid;margin:-1.1rem calc(var(--sangria)*-1) 3vw 0;gap:0}
+.ou-dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--hueco)}
+.ou-dos .tit{grid-column:1/-1}
+.ou-dos h2{font:400 22vw/.78 Murmure;color:var(--vivo);margin:0 0 1rem}
+.ou-dos figure+figure{margin-top:var(--hueco)}
+.ou-dos+.g,.pa-dos+.g{margin-top:3vw}
+.oy-sobre{margin:2vw 0 3vw}
+.oy-sobre ol{display:grid;grid-template-columns:18.5% 29.8% 2.6% 30.7% 18.4%;font-size:.9rem;padding-top:.5rem}
+.oy-sobre li{text-align:center;border-top:1px solid;padding-top:.3rem;margin:0 3px;white-space:nowrap}
+.oy-sobre li:nth-child(3){overflow:visible;display:flex;justify-content:center;padding-top:1.6rem}
+.pa-dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
+.pa-dos .tit{grid-column:1/-1;margin-bottom:1.6vw;font-size:6vw}
+.pa-dos p{padding:1rem 1.4rem 1.4rem 0;min-height:6.4rem}
+.pa-dos section+section p{padding-left:1.4rem}
+.zi-cuatro{display:grid;grid-template-columns:repeat(2,1fr);margin:-1.1rem calc(var(--sangria)*-1) 2.4vw 0}
+.zi-cuatro figure{grid-column:auto}
+
+@media (max-width:760px){
+  .rel{padding:14px 16px 3rem;--hueco:10px}
+  .g{gap:26px 10px}
+  .g+.g{margin-top:26px}
+  .g>*,.fa-cancha>*{grid-column:var(--mov,1/-1)!important}
+  .g figure,.g .txt,.fa-cancha>*{margin-top:0!important;grid-row:auto!important}
+  .tit{font-size:13vw}
+  .tit.pie{font-size:25vw}
+  .sangre,.ec-banda,.cu-neon,.te-tira,.fo-sabores,.no-carta,.zi-cuatro{margin-left:-16px;margin-right:-16px}
+  .sangre,.cu-neon,.te-tira,.fo-sabores,.no-carta,.zi-cuatro{margin-top:-14px;margin-bottom:22px}
+  .rel button:not([data-fam]){padding:.6rem 0}
+
+  /* el libro se pasa con el pulgar, una página a la vez */
+  .cz-cab,.cz-colofon{display:block}
+  .cz-colofon p+p{margin-top:.6rem}
+  .r-libro-accion-cerezo .tit{font-size:11.4vw;margin-bottom:.8rem}
+  .mesa,.cz-pie,.cz-mando [data-ir]{display:none}
+  .cz-tira{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin:0 -16px;padding:0 16px;scrollbar-width:none;scroll-padding:16px}
+  .cz-tira figure{flex:0 0 82vw;scroll-snap-align:center}
+  .cz-tira .cara{position:relative;inset:auto;aspect-ratio:.7216;transform:none}
+  .cz-mando{justify-content:flex-start;margin-top:.4rem}
+  .libro{margin:1.4rem 0 2rem}
+
+  .vj-hoja{--e:.74;gap:18px 16px;margin:28px 0 34px}
+  .vj-frase{line-height:1.6}
+  .vj-frase button{min-height:44px}
+  .cz-mando button{min-height:44px}
+  .r-revista-sml .txt a{display:inline-block;padding:.75rem 0}
+  .vj-elegido{display:block;margin-bottom:28px}
+
+  .gi-banda{margin:0 -16px;height:6.4rem}
+  .gi-banda .tit{font-size:10.4vw}
+  .gi-paso,.gi-paso[data-e]{display:block;padding:0;margin:0 -16px 34px}
+  .gi-paso p{padding:.6rem 16px 0}
+
+  .qu-escena{height:330vh}
+  .qu-fijo{display:flex;flex-direction:column;align-items:stretch;gap:0;margin:0 -16px;justify-content:flex-start;padding-top:14px}
+  .qu-marco{width:100%}
+  .qu-lado{padding:0 16px;justify-content:flex-start;gap:.8rem;margin-top:.6rem}
+  .qu-lado .tit{font-size:13vw;margin:0}
+  .qu-lado li{padding:.5rem 0}
+  .qu-otro{grid-template-columns:auto minmax(0,1fr);gap:14px;margin-top:34px}
+  .qu-otro h2{font-size:17vw;max-height:none;white-space:nowrap}
+  .qu-otro>div{grid-column:1/-1}
+
+  /* la pila, como en un quiosco: se ve la cabeza de cada número */
+  .sm-pila{flex-direction:column;gap:0;margin:22px 0 28px}
+  .sm-pila li,.sm-pila li:has([aria-expanded=true]){flex:none}
+  .sm-pila button{position:relative;padding:0!important}
+  .sm-tapa{height:25vw;transition:height .4s cubic-bezier(.3,0,.1,1);border-top:3px solid var(--papel)}
+  [aria-expanded=true] .sm-tapa{height:117vw}
+  .sm-tapa .rec{display:block;position:relative;left:0;transform:none;width:100%;height:auto}
+  .sm-n{position:absolute;right:8px;top:8px;font-size:13vw;line-height:.8;background:var(--papel);padding:.1em .12em .04em}
+
+  .yu-cala{width:calc(100% + 32px)}
+  .yu-par{margin:30px -16px}
+  .yu-par p{grid-column:1/-1;padding:.8rem 16px 0}
+  .yu-par figure{grid-column:span 6}
+
+  .an-ano{grid-template-columns:1fr 1fr;margin-top:26px;align-items:end}
+  .an-ano h2{font-size:27vw}
+  .an-int{grid-column:1/-1;grid-template-columns:1fr 1fr;align-items:start}
+  .an-int p{grid-column:1/-1}
+  .ga-dos{font-size:1.02rem}
+  .he-cab{display:block}.he-cab figure{margin:14px 0}
+  .ew-esc figure{width:78%;margin-top:14px}
+  .ew-esc figure:nth-child(even){margin-left:22%}
+  .te-tira figure{flex-basis:88%}
+  .fo-sabores{grid-template-columns:1fr 1fr}.fo-sabores figure{height:auto}
+    .de-pie .g>*{grid-column:1/-1!important}
+  .me-tomo{margin:30px -16px 0 0}.me-tomo .g{padding:14px 16px 0 10px}
+  .me-tapa h2{font-size:1.1rem}
+  .ou-dos .tit{font-size:19vw}.ou-dos h2{font-size:38vw}
+  .oy-sobre{overflow-x:auto;margin:16px -16px 24px;padding:0 16px}
+  .oy-sobre figure,.oy-sobre ol{width:200vw}
+  .pa-dos{gap:0 6px}.pa-dos .tit{font-size:11.4vw}
+  .pa-dos p,.pa-dos section+section p{padding:.6rem 0;min-height:11.5rem;font-size:1rem}
+}
+
+/* Entrada y salida comunes a los 25 */
+.forma>:first-child{margin-top:0}
+.entrada{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:3vw;align-items:end;margin-bottom:2.6rem}
+.ruta,.entrada .tit{grid-column:1/-1}
+.ruta{margin-bottom:.4rem}
+.ruta a{display:inline-block;padding:.35rem 0}
+.entrada .tit{font-size:calc(100vw*var(--t,.062));line-height:1;margin-bottom:1rem}
+.entrada .tit.pie{font-size:9.5vw;line-height:.92}
+.frase{font-size:1.55rem;line-height:1.3;align-self:start;max-width:24em}
+.datos{display:grid;gap:.6rem;align-self:start}
+.datos div{display:grid;grid-template-columns:8.5rem 1fr;gap:.8rem}
+.datos dt{font-style:italic}
+.salida{padding:2rem var(--sangria) 4rem 0;border-top:1px solid currentColor;display:grid;gap:2.4rem}
+.pedir{display:flex;flex-wrap:wrap;gap:.9rem 1.1rem;align-items:center}
+.pedir p{font-size:1.55rem;line-height:1.3;margin-right:.8rem}
+.vecinos{display:grid;grid-template-columns:1fr 1fr;gap:2vw}
+.vecinos a{text-decoration:none;display:grid;gap:.3rem;align-content:start;border-top:3px solid var(--vivo);padding-top:.8rem;min-width:0}
+.vecinos .nom{font-weight:400;font-size:2.7vw;line-height:1.05;color:var(--vivo);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em}
+.vecinos .nom.pie{font-size:4vw;line-height:.95}
+.vecinos .sig{text-align:right}
+.vecinos a:hover .nom{text-decoration-thickness:3px}
+@media (max-width:1000px){
+  .entrada{display:block}
+  .datos{margin-top:.9rem}
+}
+@media (max-width:760px){
+  .entrada{display:block;margin-bottom:1.5rem}
+  .entrada .tit{font-size:calc(100vw*var(--tm,.105));margin-bottom:.7rem}
+  .entrada .tit.pie{font-size:19vw}
+  .r-web-termoservicios,.r-el-cucurucho{--tm:.093}
+  figcaption,.yu-pie{font-size:1rem}
+  .ruta a{padding:.65rem 0}
+  .frase{font-size:1.25rem}
+  .datos{margin-top:.9rem}
+  .datos div{display:block}
+  .salida{padding:1.4rem 16px 2rem;gap:1.8rem}
+  .pedir{display:grid;gap:.7rem}
+  .vecinos{grid-template-columns:minmax(0,1fr);gap:1.4rem}
+  .vecinos .sig{text-align:left}
+  .vecinos .nom{font-size:7vw}
+  .vecinos .nom.pie{font-size:10vw}
+}

@@ -7,7 +7,7 @@ const img = (p, base, size) => `../assets/${p.id}/${base}-${size}.webp`;
 const alt = (p, i) => `${p.titulo}, ${p.categoria.toLowerCase()} para ${client(p)}. ${i === 0 ? p.destaca : `Imagen ${i + 1} de ${p.imgs.length}.`}`;
 
 const contact = [];
-contact.push(`<a class="btn" href="../index.html#cotizar">Cotizar un proyecto</a>`);
+contact.push(`<a class="btn" href="../version-anterior.html#cotizar">Cotizar un proyecto</a>`);
 if (L.wa) contact.push(`<a class="btn-ghost" href="${esc(L.wa)}" rel="noopener">Escribir por WhatsApp</a>`);
 if (L.tel) contact.push(`<a class="btn-ghost" href="${esc(L.tel)}">${esc(CONTACT.telefono)}</a>`);
 if (L.ig) contact.push(`<a class="btn-ghost" href="${esc(L.ig)}" rel="noopener">Instagram @${esc(CONTACT.instagram)}</a>`);
@@ -47,25 +47,25 @@ function page(p, i) {
 
 <header class="nav" id="nav">
   <div class="nav__bar">
-    <a class="logo" href="../index.html" aria-label="Nous Diseño, ir al inicio">
+    <a class="logo" href="../version-anterior.html" aria-label="Nous Diseño, ir al inicio">
       <img src="../assets/brand/logo-nous-wordmark.webp" width="473" height="157" alt="Nous Diseño" decoding="async">
     </a>
     <nav class="nav__menu" aria-label="Principal">
-      <a href="../index.html#trabajos" aria-current="page">Trabajos</a>
-      <a href="../index.html#areas">Áreas</a>
-      <a href="../index.html#nosotros">Nosotros</a>
-      <a href="../index.html#clientes">Clientes</a>
-      <a href="../index.html#contacto">Contacto</a>
+      <a href="../version-anterior.html#trabajos" aria-current="page">Trabajos</a>
+      <a href="../version-anterior.html#areas">Áreas</a>
+      <a href="../version-anterior.html#nosotros">Nosotros</a>
+      <a href="../version-anterior.html#clientes">Clientes</a>
+      <a href="../version-anterior.html#contacto">Contacto</a>
     </nav>
-    <a class="nav__cta" href="../index.html#cotizar">Cotizar un proyecto</a>
-    <a class="nav__back" href="../index.html#trabajos">Trabajos</a>
+    <a class="nav__cta" href="../version-anterior.html#cotizar">Cotizar un proyecto</a>
+    <a class="nav__back" href="../version-anterior.html#trabajos">Trabajos</a>
   </div>
 </header>
 
 <main id="main">
   <article class="wrap project" aria-labelledby="p-title">
     <nav class="crumbs" aria-label="Migas de pan">
-      <a href="../index.html#trabajos">← Todos los trabajos</a>
+      <a href="../version-anterior.html#trabajos">← Todos los trabajos</a>
     </nav>
     <header class="project__head">
       <p class="project__meta">${esc(p.categoria)} · ${esc(p.cliente)}</p>
@@ -86,7 +86,7 @@ ${contact.length ? `
 ` : ''}
     <nav class="pager" aria-label="Otros proyectos">
       <a class="pager__prev" href="${prev.id}.html" rel="prev"><span>← Anterior</span><strong>${nb(prev.titulo)}</strong></a>
-      <a class="pager__all btn-ghost" href="../index.html#trabajos">← Todos los trabajos</a>
+      <a class="pager__all btn-ghost" href="../version-anterior.html#trabajos">← Todos los trabajos</a>
       <a class="pager__next" href="${next.id}.html" rel="next"><span>Siguiente →</span><strong>${nb(next.titulo)}</strong></a>
     </nav>
   </article>
