@@ -115,7 +115,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 
 /* palabras partidas para revelados */
-.w { display: inline-block; overflow: clip; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+.w { display: inline-block; overflow: clip; vertical-align: top; padding-bottom: .2em; margin-bottom: -.2em; }
 .w > span { display: inline-block; will-change: transform; }
 html.js:not(.reduced) [data-split]:not(.is-split) { visibility: hidden; }
 
