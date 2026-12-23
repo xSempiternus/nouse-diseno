@@ -34,7 +34,7 @@ function altFor(p, i) {
   return `${p.titulo}, ${p.categoria.toLowerCase()} para ${p.cliente.replace(/\s*\(.*?\)/g, '')}. ${first ? p.destaca : `Imagen ${i + 1} de ${p.imgs.length}.`}`;
 }
 
-export function initWorks({ onOpen } = {}) {
+export function initWorks() {
   const grid = document.getElementById('grid');
   const filters = document.getElementById('filters');
   const status = document.getElementById('filter-status');

@@ -34,16 +34,14 @@ document.getElementById('year').textContent = new Date().getFullYear();
   if (CONTACT.nombre) who.textContent = `Contacto: ${CONTACT.nombre}`; else who.hidden = true;
   document.querySelectorAll('[data-contact-link]').forEach((a) => {
     const href = L[a.dataset.contactLink];
-    if (href) { a.href = href; if (a.dataset.contactLink === 'tel') a.textContent = CONTACT.telefono; if (a.closest('.foot') && a.dataset.contactLink === 'mail') a.textContent = CONTACT.email; }
+    if (href) { a.hidden = false; a.href = href; if (a.dataset.contactLink === 'tel') a.textContent = CONTACT.telefono; if (a.closest('.foot') && a.dataset.contactLink === 'mail') a.textContent = CONTACT.email; }
     else a.hidden = true;
   });
 })();
 
 initQuote();
 
-const works = initWorks({
-  onOpen: (id) => setHash(id ? `trabajos/${id}` : (location.hash.startsWith('#trabajos') ? 'trabajos' : '')),
-});
+const works = initWorks();
 
 // abrir proyecto desde un enlace directo #trabajos/<id>
 const deep = location.hash.match(/^#trabajos\/([\w-]+)/);
@@ -65,7 +63,6 @@ document.addEventListener('click', (e) => {
 
 initNav({
   onSectionChange: (id) => {
-    if (document.getElementById('detail').open) return;
     if (id === 'inicio' || id == null) { setHash(''); return; }
     setHash(id);
   },

@@ -2,7 +2,7 @@
 // Si un campo es null, el sitio no lo muestra.
 export const CONTACT = {
   nombre: 'Cristian Richardson',
-  email: 'hola@ndsno.cl',
+  email: null,
   telefono: '+56 9 7740 0404',
   whatsapp: '56977400404',   // solo dígitos con código país
   instagram: null,           // usuario sin @; null = oculto

@@ -57,7 +57,7 @@ Es un sitio estático: sirve cualquier hosting gratuito (Cloudflare Pages, Netli
 - **Easter egg del monito:** el personaje con boina y pincel que corre y escribe "Nous Diseño", escondido como sorpresa (no como intro ni fondo).
 - Panel `/admin` (Decap CMS) para que Nous edite proyectos sin tocar archivos.
 - Mover los textos de portada y Nosotros a `content/`.
-- Dominio `ndsno.cl` y publicación automática desde este repo.
+- Dominio `ndsno.cl` (publicación provisoria en GitHub Pages). Al lanzar: configurar el correo, devolver `email` en `content/sitio.json` y quitar `noindex` de `index.html` y `tools/lib/page.mjs`.
 - Instagram en el contacto y confirmación de permisos de cada cliente.
 
 ## Créditos

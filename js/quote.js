@@ -1,5 +1,5 @@
 // Formulario de cotización. Si CONTACT.formulario tiene una URL (Formspree, Web3Forms, etc.) envía ahí;
-// si no, abre el correo del visitante con los datos ya escritos (funciona sin servidor).
+// si no, abre el correo del visitante (o WhatsApp si no hay correo) con los datos ya escritos.
 import { CONTACT } from './config.js';
 
 export function initQuote() {
@@ -19,9 +19,13 @@ export function initQuote() {
     const d = Object.fromEntries(new FormData(form));
     delete d._gotcha;
     const asunto = `Cotización de proyecto — ${d.nombre}`;
-    const cuerpo = [`Nombre: ${d.nombre}`, `Correo: ${d.email}`, d.telefono && `Teléfono: ${d.telefono}`, d.empresa && `Empresa: ${d.empresa}`,
-      `Tipo: ${d.tipo}`, d.plazo && `Plazo: ${d.plazo}`, '', d.mensaje].filter((x) => x !== false && x !== '' || x === '').join('\n');
+    const cuerpo = [`Nombre: ${d.nombre}`, `Correo: ${d.email}`, d.telefono ? `Teléfono: ${d.telefono}` : null, d.empresa ? `Empresa: ${d.empresa}` : null,
+      `Tipo: ${d.tipo}`, d.plazo ? `Plazo: ${d.plazo}` : null, '', d.mensaje].filter((x) => x !== null).join('\n');
 
+    if (!CONTACT.formulario && !CONTACT.email) {
+      location.href = `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(`${asunto}\n\n${cuerpo}`)}`;
+      return say('Se abrió WhatsApp con la cotización lista para enviar.', true);
+    }
     if (!CONTACT.formulario) {
       location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
       return say('Se abrió tu correo con la cotización lista para enviar.', true);
@@ -32,7 +36,7 @@ export function initQuote() {
       if (!r.ok) throw new Error(r.status);
       form.reset(); say('¡Gracias! Recibimos tu solicitud y te respondemos pronto.', true);
     } catch {
-      say(`No pudimos enviarlo. Escríbenos a ${CONTACT.email}.`, false);
+      say(`No pudimos enviarlo. Escríbenos a ${CONTACT.email || CONTACT.telefono}.`, false);
     } finally { btn.disabled = false; }
   });
 }

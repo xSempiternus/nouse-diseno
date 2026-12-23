@@ -33,6 +33,7 @@ function page(p, i) {
 <meta name="description" content="${esc(`${p.titulo}: ${p.destaca} ${p.categoria} para ${client(p)}, por Nous Diseño, estudio de diseño y comunicación digital en Chile.`)}">
 <link rel="icon" href="../assets/brand/favicon.png" type="image/png">
 <meta name="theme-color" content="#000000">
+<meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="${esc(baseUrl ? `${baseUrl}/trabajos/${p.id}.html` : `${p.id}.html`)}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(p.destaca)}">

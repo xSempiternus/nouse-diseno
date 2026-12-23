@@ -7,6 +7,8 @@
 <meta name="description" content="Nous Diseño · Estudio de diseño y comunicación digital en Chile: libros, revistas, identidad de marca, gráfica y sitios&nbsp;web.">
 <link rel="icon" href="assets/brand/favicon.png" type="image/png">
 <meta name="theme-color" content="#000000">
+<!-- Versión provisoria: quitar al publicar en el dominio definitivo -->
+<meta name="robots" content="noindex, nofollow">
 <link rel="preload" href="fonts/manrope.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="css/styles.css">
 <script>
@@ -162,7 +164,7 @@
       <p class="contact__who" id="contact-who">Contacto: Cristian Richardson</p>
       <form class="quote" id="cotizar" novalidate aria-labelledby="quote-title">
         <h3 class="quote__title" id="quote-title">Cotiza tu proyecto</h3>
-        <p class="quote__lede">Cuéntanos lo esencial y te respondemos por correo.</p>
+        <p class="quote__lede">Cuéntanos lo esencial y te respondemos pronto.</p>
         <div class="quote__grid">
           <label class="field"><span>Nombre</span><input name="nombre" type="text" autocomplete="name" required></label>
           <label class="field"><span>Correo</span><input name="email" type="email" autocomplete="email" required></label>
@@ -207,38 +209,13 @@
   <div class="wrap foot__inner">
     <img class="foot__logo" src="assets/brand/logo-nous-dark.webp" width="500" height="446" loading="lazy" decoding="async" alt="Nous, Diseño y Comunicación Digital">
     <address class="foot__contact">
-      <a href="mailto:hola@ndsno.cl?subject=Cotización%20de%20proyecto" data-contact-link="mail">hola@ndsno.cl</a>
+      <a href="#contacto" data-contact-link="mail" hidden></a>
       <a href="tel:+56977400404" data-contact-link="tel">+56 9 7740 0404</a>
     </address>
     <span class="foot__copy">© <span id="year"></span> Nous Diseño</span>
     <a class="foot__top" href="#inicio">Volver arriba</a>
   </div>
 </footer>
-
-<!-- Vista detalle / galería -->
-<dialog class="detail" id="detail" aria-labelledby="detail-title">
-  <div class="detail__inner">
-    <header class="detail__head">
-      <div>
-        <p class="detail__meta" id="detail-meta"></p>
-        <h2 class="detail__title" id="detail-title"></h2>
-        <p class="detail__desc" id="detail-desc"></p>
-      </div>
-      <button class="btn-ghost detail__close" type="button" id="detail-close">Cerrar</button>
-    </header>
-    <div class="gallery" id="gallery" role="region" aria-roledescription="galería" aria-label="Imágenes del proyecto">
-      <figure class="gallery__stage">
-        <img id="gallery-img" alt="" width="1200" height="800" decoding="async">
-        <figcaption class="gallery__count" id="gallery-count" aria-live="polite"></figcaption>
-      </figure>
-      <div class="gallery__nav">
-        <button class="btn-ghost" type="button" id="gallery-prev" aria-label="Imagen anterior">Anterior</button>
-        <button class="btn-ghost" type="button" id="gallery-next" aria-label="Imagen siguiente">Siguiente</button>
-      </div>
-      <ul class="thumbs" id="thumbs" role="list" aria-label="Miniaturas"></ul>
-    </div>
-  </div>
-</dialog>
 
 <div class="cursor is-hidden" id="cursor" aria-hidden="true"><span class="cursor__ring"></span><span class="cursor__label" id="cursor-label"></span></div>
 
