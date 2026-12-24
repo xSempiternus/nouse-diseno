@@ -6,6 +6,7 @@ Sitio portafolio de **Nous Diseño**, estudio de diseño y comunicación digital
 
 ## Qué hay en línea
 - `index.html`: portada con las tres propuestas de rediseño (`propuestas/pliego`, `propuestas/indice`, `propuestas/mesa`).
+- `propuestas/mesa/fondos.html`: prueba de La mesa con tres fondos en movimiento (Mantel, Luz y Trama) y una barra para elegir. No está enlazada desde la portada.
 - `version-anterior.html`: el sitio original, que se describe en el resto de este documento.
 
 ## Qué incluye

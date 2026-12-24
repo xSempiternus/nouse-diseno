@@ -85,6 +85,7 @@ window.GIRO = ({ mesa, tabla, obras, quieto, chico, alCambiar }) => {
       l.s.style.visibility = z < .5 || Math.abs(x - W / 2) > W * .5 + G.s1 * 1.2 || y < 0 || x < (G.libreX || -1e4) + 60 ? 'hidden' : ''; l.s.style.opacity = suave((z - .6) / .4) * suave((Math.abs(d) - .15) / .6);
       l.s.style.transform = `translate(${x}px,${y}px) rotate(${-t * 57.2958}deg) scale(${D / G.d1})`;
     }
+    window.FONDO?.mueve(z, giro, X, Yc, D);
     const nuevo = z < .5 ? -1 : limite(Math.round(parada()), 0, N - 1);
     if (nuevo !== indice && calma > .5) { const lado = Math.sign(nuevo - indice); indice = nuevo; platos.forEach(p => p.a.classList.toggle('frente', p.i === nuevo)); cuenta(nuevo, lado); alCambiar(nuevo); }
     if (dentro !== z > .5) { dentro = z > .5; intro.inert = centro.inert = dentro; info.inert = !dentro; }

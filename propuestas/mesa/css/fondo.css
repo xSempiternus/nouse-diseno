@@ -1,0 +1,15 @@
+/* Fondo en movimiento: el lienzo va detrás de todo y la cabecera y la barra lo dejan ver. */
+#fondo{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+[data-fondo=nada] #fondo,html:not([data-vista=mesa]) #fondo{visibility:hidden}
+html[data-vista=mesa]:not([data-fondo=nada]) :is(.mesa,.cab,.barra){background:transparent}
+[data-vista=mesa] .apertura p:not(.botones){font-weight:500}
+[data-vista=mesa]:not([data-fondo=nada]) .apertura .boton.linea{background:var(--mesa)}
+/* selector de la prueba */
+.elige{position:fixed;left:0;right:0;bottom:53px;height:46px;z-index:16;display:flex;align-items:center;gap:4px;padding:0 24px;background:#161816;color:#f3f4ef;font-size:1rem}
+.elige span{margin-right:8px;opacity:.75}.elige button{height:44px;padding:0 14px;color:inherit;font-weight:600}
+.elige [aria-pressed=true]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.35em}
+html:not([data-vista=mesa]) .elige{display:none}
+.mesa{bottom:98px!important}.tabla{height:calc(100dvh - 154px)!important}
+@media (hover:none) and (pointer:coarse){.tabla{height:calc(100svh - 154px)!important}}
+@media (max-width:700px),(max-width:1000px) and (orientation:portrait){.elige{bottom:60px;padding:0 6px;justify-content:space-between}.elige span{display:none}.elige button{padding:0 10px}.mesa{bottom:106px!important}.tabla{height:calc(100dvh - 158px)!important}}
+@media (hover:none) and (pointer:coarse) and (max-width:700px){.tabla{height:calc(100svh - 158px)!important}}
