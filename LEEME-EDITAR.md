@@ -1,5 +1,8 @@
 # Cómo editar el sitio de Nous Diseño
 
+> Esta guía es para la **versión anterior** (`version-anterior.html` y `trabajos/`). La portada actual muestra las tres
+> propuestas de rediseño y no usa `content/`; ver `README.md`.
+
 Todo el contenido está en la carpeta `content/`. No hace falta tocar código.
 Necesitas tener instalado Node.js (nodejs.org, versión 18 o superior) una sola vez.
 
@@ -12,7 +15,7 @@ Necesitas tener instalado Node.js (nodejs.org, versión 18 o superior) una sola 
    Se ordenan por nombre de archivo.
 3. En una terminal, dentro de la carpeta del sitio: `npm install` (solo la primera vez) y luego `npm run imagenes`.
    Esto crea las versiones livianas en `assets/` y las anota en el JSON. Después borra las fotos de `content/nuevos/`.
-4. Ejecuta `npm run build`. Se actualizan la portada y las páginas de `trabajos/`.
+4. Ejecuta `npm run build`. Se actualizan `version-anterior.html` y las páginas de `trabajos/`.
 
 Para quitar un proyecto, borra su archivo `.json` y ejecuta `npm run build`.
 Para cambiar el orden, cambia el número `orden`.
@@ -25,11 +28,11 @@ Abre `content/sitio.json`, edita `nombre`, `email`, `telefono`, `whatsapp` (solo
 o `instagram` (usuario sin @; `null` para ocultarlo) y ejecuta `npm run build`.
 
 ## Textos de la portada y "Nosotros"
-Por ahora siguen en `index.html` (busca el comentario `EDITAR`), porque llevan formato y espacios
+Por ahora siguen en `version-anterior.html` (busca el comentario `EDITAR`), porque llevan formato y espacios
 especiales que se pueden romper. Edita solo el texto, sin borrar las etiquetas `<...>`.
 
 ## Previsualizar
-Ejecuta `npm run dev` y abre http://localhost:8765 en el navegador. Para detenerlo, Ctrl+C.
+Ejecuta `npm run dev` y abre http://localhost:8765/version-anterior.html en el navegador. Para detenerlo, Ctrl+C.
 
 ## Publicar
 Sube la carpeta completa del sitio (sin `node_modules`) a Netlify o Cloudflare Pages
