@@ -17,6 +17,16 @@ La portada (`index.html`) presenta **tres propuestas de rediseño** para que Nou
 
 Las tres tienen modo claro y oscuro, funcionan en celular y respetan `prefers-reduced-motion`.
 
+### Cómo elige Nous
+1. Entra a una propuesta y toca **Elegir esta** en la barra de arriba.
+2. Escribe en la ficha qué le gustó y qué cambiaría (opcional) y toca **Enviar respuesta**.
+3. En el celular se abre el menú de compartir (WhatsApp, correo…); en el computador el link se copia solo y queda a la vista para copiarlo a mano.
+4. Quien abre ese link ve en la portada un aviso con la propuesta elegida y sus notas, y la sección queda marcada como «La elegida por Nous».
+
+El link tiene esta forma: `…/nouse-diseno/#eleccion=mesa&gusto=…&cambio=…` (valores `pliego`, `indice` o `mesa`). No se guarda nada en un servidor: la respuesta viaja en el link.
+
+La primera vez que alguien abre la portada ve un aviso que explica esto. Al cerrarlo (o al enviar una respuesta) no vuelve a salir en ese navegador (`localStorage`, clave `nous-aviso-elegir`). No sale al abrir un link de respuesta.
+
 Otras páginas, no enlazadas desde la portada:
 - `propuestas/mesa/fondos.html`: prueba de La mesa con tres fondos en movimiento (Mantel, Luz y Trama).
 - `version-anterior.html`: el primer sitio, con sus páginas en `trabajos/`. Se guarda como referencia.
@@ -38,7 +48,7 @@ No se abre bien con doble clic (`file://`); hay que servir la carpeta.
 
 ## Estructura
 ```
-index.html            portada oficial: las tres propuestas
+index.html            portada oficial: las tres propuestas, botón «Elegir esta» y avisos
 version-anterior.html el primer sitio: portada y secciones
 propuestas/           pliego, indice y mesa, con sus letras y capturas
 css/                  estilos (styles.css, project.css)
